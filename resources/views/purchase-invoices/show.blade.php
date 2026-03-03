@@ -468,13 +468,7 @@
 @endphp
                 <div style="margin-top:1rem; padding-top:1rem; border-top:1px dashed var(--grey-2);">
                     <div class="info-grid" style="grid-template-columns:1fr 1fr 1fr;">
-                        <div class="info-item">
-                            <span class="info-label">الربح / الخسارة</span>
-                            <span class="info-value money {{ $profit >= 0 ? 'profit' : 'loss' }}">
-                                {{ $profitSign }}{{ $profit }}
-                                <small style="font-size:0.72rem;font-weight:500;">ج.م</small>
-                            </span>
-                        </div>
+                       
                         <div class="info-item">
                             <span class="info-label">تاريخ الإنشاء</span>
                             <span class="info-value">{{ $purchaseInvoice->created_at?->format('d/m/Y') ?? '—' }}</span>
@@ -494,7 +488,7 @@
                     $ext      = $rawPath ? strtolower(pathinfo($rawPath, PATHINFO_EXTENSION)) : null;
                     $isPdf    = $ext === 'pdf';
                     $isImage  = in_array($ext, ['jpg', 'jpeg', 'png', 'gif', 'webp', 'bmp']);
-                    $fileUrl  = $rawPath ? asset('images/' . $rawPath) : null;
+                    $fileUrl  = $rawPath ? asset($rawPath) : null;
                     $fileName = $rawPath ? basename($rawPath) : null;
                 @endphp
 
